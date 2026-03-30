@@ -1,0 +1,25 @@
+name: Auto Update Profile
+
+on:
+  schedule:
+    - cron: "0 12 * * *"
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - uses: actions/setup-node@v3
+
+      - run: npm install
+
+      - run: node scraper.js
+
+      - run: |
+          git config --global user.name "bot"
+          git config --global user.email "bot@email.com"
+          git add .
+          git commit -m "Auto update" || echo "No changes"
+          git push
